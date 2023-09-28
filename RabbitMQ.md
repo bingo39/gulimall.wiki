@@ -174,7 +174,7 @@
   表示消息队列服务器实体
 
 概念图：
-![RabbitMQ概念](../image/MQ/%E5%88%86%E5%B8%83%E5%BC%8F-RabbitMQ%E6%A6%82%E5%BF%B5.drawio.png)
+![RabbitMQ概念](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/%E5%88%86%E5%B8%83%E5%BC%8F-RabbitMQ%E6%A6%82%E5%BF%B5.drawio.png)
 
 ### RabbitMQ环境配置
 
@@ -213,7 +213,7 @@ Exchange分发消息时根据类型的不同分发策略有区别。有四种类
 
   + 广播类型。每个发到fanout类型交换机的消息都会分到所有绑定（binding）的队列上，不关心routingkey是什么。
 
-    ![rabbitmq-fanout](../image/MQ/rabbitmq-fanout.png)
+    ![rabbitmq-fanout](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/rabbitmq-fanout.png)
 
 + topic
 
@@ -223,7 +223,7 @@ Exchange分发消息时根据类型的不同分发策略有区别。有四种类
 
     + 通配符：符号"#"和符号"*"，#匹配0个或多个单词，\*匹配一个单词。
 
-    ![rabbitmq-topic](../image/MQ/rabbitmq-topic.png)
+    ![rabbitmq-topic](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/rabbitmq-topic.png)
 
 + headers 
 
@@ -295,7 +295,7 @@ Exchange分发消息时根据类型的不同分发策略有区别。有四种类
   }
   ```
 
-<img src="../image/MQ/MQ%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF1.png" alt="MQ发送消息1" style="zoom:50%;" />
+<img src="https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/MQ%E5%8F%91%E9%80%81%E6%B6%88%E6%81%AF1.png" alt="MQ发送消息1" style="zoom:50%;" />
 
 
 
@@ -305,19 +305,19 @@ Exchange分发消息时根据类型的不同分发策略有区别。有四种类
 
 + `RabbitAutoConfiguration`类处理`RabbitTemple`的发送逻辑。
 
-  <img src="C:/Users/bingo39/AppData/Roaming/Typora/typora-user-images/image-20230924174544143.png" alt="image-20230924174544143"/>
+  ![消息转换器逻辑1](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/%E6%B6%88%E6%81%AF%E8%BD%AC%E6%8D%A2%E5%99%A8%E9%80%BB%E8%BE%911.png)
 
   `RabbitAutoConfiguration`会在创建时候，获取所有的消息转换器并且注入到类中，如果消息转换器在bean容器中没有，则通过`RabbitTemplate`获取
 
 + `RabbitTemplate`
 
-  ![消息转换器-rabbitTemplate](../image/MQ/%E6%B6%88%E6%81%AF%E8%BD%AC%E6%8D%A2%E5%99%A8-rabbitTemplate.png)
+  ![消息转换器-rabbitTemplate](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/%E6%B6%88%E6%81%AF%E8%BD%AC%E6%8D%A2%E5%99%A8-rabbitTemplate.png)
 
 + `SimpleMessageConverter`就是处理默认序列化机制
 
 + 想要将消息改为JSON序列化形式，可以在`MessageConverter`设置。官方已经提供了`jacksonMessageConverter`的转换方式，只需要在配置中设置提取即可
 
-  ![MessageConverter结构组成](../image/MQ/MessageConverter%E7%BB%93%E6%9E%84%E7%BB%84%E6%88%90.png)
+  ![MessageConverter结构组成](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/MessageConverter%E7%BB%93%E6%9E%84%E7%BB%84%E6%88%90.png)
 
 **<font color=red>总结：</font>**想要修改掉发送消息序列化的形式为json，只要在配置类中设置MessageConverter为JacksonMessageConverter形式即可
 
@@ -345,7 +345,7 @@ public class MyRabbitConfig {
 
 <font color=red>消息确认机制概念图</font>
 
-![RabbitMQ消息确认机制](../image/MQ/RabbitMQ%E6%B6%88%E6%81%AF%E7%A1%AE%E8%AE%A4%E6%9C%BA%E5%88%B6.png)
+![RabbitMQ消息确认机制](https://github.com/bingo39/gulimall/blob/supplement/%E7%AC%94%E8%AE%B0/image/MQ/RabbitMQ%E6%B6%88%E6%81%AF%E7%A1%AE%E8%AE%A4%E6%9C%BA%E5%88%B6.png)
 
 保证消息不丢失，可靠抵达，可以使用事务消息，性能下降250倍，为此引入确认机制
 
@@ -424,5 +424,3 @@ public class MyRabbitConfig {
     >-- 消息处理失败，nack()/reject()，重新发送给其他人进行处理，或者容错处理后ack
     >
     >-- 消息一直没有调用akc/nack方法，broker认为此消息正在被处理，不会投递给别人。如果此时对应客户端断开，消息不会被broker移除，会投递给别人。
-
- 
