@@ -4,13 +4,13 @@
 
 ① `购物车结算`给`order-gulimall`发送请求，debug显示远程查询购物车的购物项时，丢失了用户信息。此前已经部署配置好了threadLocal，SpringSession，但购物车拦截器判断还是无法查询到”用户登录“的信息（购物车结算也是需要用户登录状态才可以进行）
 
-![feign请求头丢失问题1](../image/order/Feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%981.png)
+![feign请求头丢失问题1](https://github.com/bingo39/gulimall/blob/master/%E7%AC%94%E8%AE%B0/image/order/Feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%981.png)
 
-![feign请求头丢失问题2](../image/order/Feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%982.png)
+![feign请求头丢失问题2](https://github.com/bingo39/gulimall/blob/master/%E7%AC%94%E8%AE%B0/image/order/Feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%982.png)
 
 ② 如果另外开页面访问http://cart.gulimall.com/是有用户状态。说明是feign远程调用出现了问题。即丢了cookie数据
 
-![feign请求头丢失问题3](../image/order/Feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%983.png)
+![feign请求头丢失问题3](https://github.com/bingo39/gulimall/blob/master/%E7%AC%94%E8%AE%B0/image/order/Feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%983.png)
 
 ## 查看fegin源码
 
@@ -21,11 +21,11 @@
 + 远程调用cartFeignService.getCurrentUserCartItems()，跳转到ReflectiveFeign.invoke，也就是Feign处理请求的方法。真正执行，远程调用的便是`((MethodHandler))this.dispath.get(method).invoke(args)`接着into进入查看
 + `executeAndDecode(template)`便是执行请求的方法，template为feign创建的请求模板。此时该模板没有传入用户登录的状态，即heard为null
 
-![feign请求头丢失问题7](../image/order/feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%987.png)
+![feign请求头丢失问题7](https://github.com/bingo39/gulimall/blob/master/%E7%AC%94%E8%AE%B0/image/order/feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%987.png)
 
 + 同样，也是遍历所有的requestInterceptor bean，之后再执行apply()
 
-![feign请求头丢失问题8](../image/order/feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%988.png)
+![feign请求头丢失问题8](https://github.com/bingo39/gulimall/blob/master/%E7%AC%94%E8%AE%B0/image/order/feign%E8%AF%B7%E6%B1%82%E5%A4%B4%E4%B8%A2%E5%A4%B1%E9%97%AE%E9%A2%988.png)
 
 + **<font color=red>为什么Feign接收不到请求头呢？</font>**
   + feign给`购物车服务`发送请求是创建新的线程，异步调用。前面把用户信息保存在`threadlocal`中。这也就导致信息无法达到共享
